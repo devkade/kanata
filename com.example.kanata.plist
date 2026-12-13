@@ -9,7 +9,7 @@
     <array>
         <string>/opt/homebrew/bin/kanata</string>
         <string>-c</string>
-      <string>[config file path]</string>
+        <string>/Users/devkade/.config/kanata/kanata.kbd</string>
     </array>
 
     <key>RunAtLoad</key>

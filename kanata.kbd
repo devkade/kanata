@@ -1,5 +1,9 @@
 (defcfg
   process-unmapped-keys yes
+  ;; macOS: only grab the real keyboard, not Karabiner's virtual output device.
+  macos-dev-names-include (
+    "Apple Internal Keyboard / Trackpad"
+  )
 )
 
 
@@ -14,11 +18,11 @@
   s (tap-hold $tap-time $hold-time s lalt)
   d (tap-hold $tap-time $hold-time d lsft)
   f (tap-hold $tap-time $hold-time f lctl)
-  j (tap-hold $tap-time $hold-time j rctl)
+  j (tap-hold $tap-time $hold-time j lctl)
   k (tap-hold $tap-time $hold-time k lsft)
   l (tap-hold $tap-time $hold-time l lalt)
-  ; (tap-hold $tap-time $hold-time ; rmet)
-  change (tap-hold $tap-time $hold-time f19 rsft)
+  ; (tap-hold $tap-time $hold-time ; lmet)
+  change (tap-hold $tap-time $hold-time f19 lsft)
 
   s1 (tap-hold $tap-time $hold-time S-, lmet)
   s2 (tap-hold $tap-time $hold-time S-. lalt)
@@ -64,17 +68,17 @@
 )
 
 (deflayer base
-    grv     f1     f2     f3     f4     f5     f6     f7     f8     f9     f10     f11     f12
-    esc     1      2      3      4      5      6      7      8      9      0      -      =      bspc
+    esc     f1     f2     f3     f4     f5     f6     f7     f8     f9     f10     f11     f12
+    grv     1      2      3      4      5      6      7      8      9      0      -      =      bspc
     tab     q      w      e      r      t      y      u      i      o      p      [      ]      \
     @esc    @a     @s     @d     @f     g      h       @j     @k     @l     @;      '      ret
-    @change z      x      c      v      b      n      m      ,      .      /      grv
-    fn      lctl   @mouse @media             @nav                  @sym    @func   rctl
+    @change z      x      c      v      b      n      m      ,      .      /      rsft
+    fn      rctl   rmet   @media             @nav                  @sym    @func   rctl
 )
 
 (deflayer nav
-    grv     f1      f2      f3      f4      f5      f6      f7      f8      f9      f10     f11     f12
-    esc     1       2       3       4       5       6       7       8       9       0       -       =       bspc
+    esc     f1      f2      f3      f4      f5      f6      f7      f8      f9      f10     f11     f12
+    grv     1       2       3       4       5       6       7       8       9       0       -       =       bspc
     tab     _       _       _       _       _       @REDO   @PASTE  @COPY   @CUT    @UNDO   _       _      _
     caps    lmet    lalt    lsft    lctl    @CMDTAB left    down    up      rght    '       caps    ret
     lsft    @BEF    @FWD    @PTAB   @NTAB   @CSATAB home    pgdn    pgup    end       _      ins
@@ -82,8 +86,8 @@
 )
 
 (deflayer symbols
-    grv     f1      f2      f3      f4      f5      f6      f7      f8      f9      f10     f11     f12
-    esc     1       2       3       4       5       6       7       8       9       0       -       =       bspc
+    esc     f1      f2      f3      f4      f5      f6      f7      f8      f9      f10     f11     f12
+    grv     1       2       3       4       5       6       7       8       9       0       -       =       bspc
     tab     grv     S-grv   S-3     S-7     S-\     S-6     S-[     S-]     [       ]       _       _      _
     caps    S-1     S--     S-;     =       S-4     S-2     S-9     S-0     S--     ;       '       ret
     lsft    S-5     S-/     S-8     S-=     \       /       -       S-,     S-.     S-'     rsft
